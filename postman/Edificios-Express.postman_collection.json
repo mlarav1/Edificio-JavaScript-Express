@@ -1,0 +1,298 @@
+{
+  "info": {
+    "_postman_id": "d4c7108e-2026-4a9b-8f13-ed1f1c10e795",
+    "name": "CRUDL Edificios y Usuarios — JavaScript Express Hexagonal (JWT + Aiven MySQL)",
+    "description": "Coleccion Postman completa para probar autenticacion JWT, CRUD de Usuarios, CRUDL de Edificios y control de permisos por roles (ADMIN, MEMBER, REVIEWER).\n\nConfiguracion de variables (pestana Variables de la coleccion):\n- base_url: URL del backend desplegado en Render (ej. https://edificio-javascript-express.onrender.com)\n- admin_email: Correo del administrador de prueba entregado en Moodle\n- admin_password: Contrasena del administrador de prueba entregada en Moodle\n- jwt_token: Se llena automaticamente al ejecutar 'Login Administrador (Obtiene JWT)'\n- member_token: Se llena automaticamente al ejecutar 'Login Usuario MEMBER'",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://edificio-javascript-express.onrender.com",
+      "type": "string"
+    },
+    {
+      "key": "admin_email",
+      "value": "reemplazar_con_correo_admin",
+      "type": "string"
+    },
+    {
+      "key": "admin_password",
+      "value": "reemplazar_con_password_admin",
+      "type": "string"
+    },
+    {
+      "key": "jwt_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "member_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "user_id",
+      "value": "usr-demo-001",
+      "type": "string"
+    },
+    {
+      "key": "edificio_id",
+      "value": "edf-001",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health & Autenticacion JWT",
+      "item": [
+        {
+          "name": "Health Check (GET /health)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/health"
+          }
+        },
+        {
+          "name": "Login Administrador (Obtiene JWT)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const data = pm.response.json();",
+                  "  if (data.accessToken) {",
+                  "    pm.collectionVariables.set('jwt_token', data.accessToken);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{admin_email}}\",\n  \"password\": \"{{admin_password}}\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/auth/login"
+          }
+        },
+        {
+          "name": "Registrar Usuario MEMBER (POST /api/v1/auth/register)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"{{user_id}}\",\n  \"name\": \"Usuario Miembro Demo\",\n  \"email\": \"miembro.demo@ejemplo.com\",\n  \"password\": \"MiembroPass123!\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/auth/register"
+          }
+        },
+        {
+          "name": "Login Usuario MEMBER (Obtiene JWT Limitado)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const data = pm.response.json();",
+                  "  if (data.accessToken) {",
+                  "    pm.collectionVariables.set('member_token', data.accessToken);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"miembro.demo@ejemplo.com\",\n  \"password\": \"MiembroPass123!\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/auth/login"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Gestion de Usuarios (CRUD y Permisos)",
+      "item": [
+        {
+          "name": "Crear Usuario Revisor - ADMIN (POST /api/v1/users)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"usr-reviewer-001\",\n  \"name\": \"Revisor Tecnico\",\n  \"email\": \"revisor.demo@ejemplo.com\",\n  \"password\": \"RevisorPass123!\",\n  \"role\": \"REVIEWER\",\n  \"status\": \"ACTIVE\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/users"
+          }
+        },
+        {
+          "name": "Listar Usuarios - ADMIN (GET /api/v1/users)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/users"
+          }
+        },
+        {
+          "name": "Obtener Usuario por ID - ADMIN (GET /api/v1/users/{id})",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/users/{{user_id}}"
+          }
+        },
+        {
+          "name": "Actualizar Usuario - ADMIN (PUT /api/v1/users/{id})",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Usuario Miembro Actualizado\",\n  \"email\": \"miembro.demo@ejemplo.com\",\n  \"role\": \"MEMBER\",\n  \"status\": \"ACTIVE\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/users/{{user_id}}"
+          }
+        },
+        {
+          "name": "Rechazo 403 - MEMBER intenta listar Usuarios (GET /api/v1/users)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{member_token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/users"
+          }
+        },
+        {
+          "name": "Eliminar Usuario - ADMIN (DELETE /api/v1/users/{id})",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/api/v1/users/usr-reviewer-001"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Gestion de Edificios (CRUDL y Permisos)",
+      "item": [
+        {
+          "name": "Crear Edificio (POST /api/v1/edificios)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"{{edificio_id}}\",\n  \"nombre\": \"Torre Empresarial Bocagrande\",\n  \"metrosCuadrados\": 4500.50,\n  \"altura\": 60.00,\n  \"numPisos\": 20,\n  \"numApartamentos\": 40,\n  \"numOficinas\": 10,\n  \"nombreParqueadero\": \"Parqueadero Subterraneo Norte\",\n  \"numPiscinas\": 2,\n  \"pais\": \"Colombia\",\n  \"departamento\": \"Bolivar\",\n  \"ciudad\": \"Cartagena\",\n  \"tieneAscensor\": true,\n  \"valorAdministracion\": 580000.00,\n  \"tieneZonaSocial\": true\n}"
+            },
+            "url": "{{base_url}}/api/v1/edificios"
+          }
+        },
+        {
+          "name": "Listar Edificios (GET /api/v1/edificios)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/edificios"
+          }
+        },
+        {
+          "name": "Obtener Edificio por ID (GET /api/v1/edificios/{id})",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/edificios/{{edificio_id}}"
+          }
+        },
+        {
+          "name": "Actualizar Edificio (PUT /api/v1/edificios/{id})",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Torre Empresarial Bocagrande II\",\n  \"metrosCuadrados\": 4800.00,\n  \"altura\": 66.00,\n  \"numPisos\": 22,\n  \"numApartamentos\": 44,\n  \"numOficinas\": 12,\n  \"nombreParqueadero\": \"Parqueadero Subterraneo Central\",\n  \"numPiscinas\": 3,\n  \"pais\": \"Colombia\",\n  \"departamento\": \"Bolivar\",\n  \"ciudad\": \"Cartagena\",\n  \"tieneAscensor\": true,\n  \"valorAdministracion\": 620000.00,\n  \"tieneZonaSocial\": true\n}"
+            },
+            "url": "{{base_url}}/api/v1/edificios/{{edificio_id}}"
+          }
+        },
+        {
+          "name": "Rechazo 403 - MEMBER intenta eliminar Edificio (DELETE /api/v1/edificios/{id})",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{member_token}}", "type": "string" }]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/api/v1/edificios/{{edificio_id}}"
+          }
+        },
+        {
+          "name": "Eliminar Edificio - ADMIN (DELETE /api/v1/edificios/{id})",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/api/v1/edificios/{{edificio_id}}"
+          }
+        }
+      ]
+    }
+  ]
+}
