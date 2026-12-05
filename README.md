@@ -6,7 +6,7 @@ Backend web desarrollado en **JavaScript (Node.js)** con el framework **Express*
 
 - **URL Base del Backend:** https://edificio-javascript-express.onrender.com
 - **Health Check:** https://edificio-javascript-express.onrender.com/health
-- **Documentacion Swagger UI:** https://edificio-javascript-express.onrender.com/api-docs
+- **Documentacion Swagger UI:** https://edificio-javascript-express.onrender.com/api-docs/#/
 - **Especificacion OpenAPI JSON:** https://edificio-javascript-express.onrender.com/api/v1/docs.json
 - **Coleccion Postman:** [`postman/Edificios-Express.postman_collection.json`](./postman/Edificios-Express.postman_collection.json)
 
