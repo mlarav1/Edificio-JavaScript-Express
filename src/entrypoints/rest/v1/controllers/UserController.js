@@ -2,7 +2,7 @@
 
 const { UserRestMapper } = require('../mappers/RestMappers');
 const { ApiErrorResponse } = require('../dto/response/RestResponses');
-const { UserRole } = require('../../../../../domain/constants/user.constants');
+const { UserRole } = require('../../../../domain/constants/user.constants');
 
 class UserController {
   constructor({

@@ -1,10 +1,10 @@
 'use strict';
 
 const express = require('express');
-const { asyncHandler } = require('../../../../../common/helpers/asyncHandler.helper');
+const { asyncHandler } = require('../../../../common/helpers/asyncHandler.helper');
 const { authenticateJwt, optionalAuthenticateJwt } = require('../middlewares/jwtAuth.middleware');
 const { requireRoles } = require('../middlewares/roleAuthorization.middleware');
-const { UserRole } = require('../../../../../domain/constants/user.constants');
+const { UserRole } = require('../../../../domain/constants/user.constants');
 
 function buildV1Router({ authController, userController, edificioController, tokenProviderPort }) {
   const router = express.Router();

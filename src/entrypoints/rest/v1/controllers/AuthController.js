@@ -1,7 +1,7 @@
 'use strict';
 
 const { AuthRestMapper, UserRestMapper } = require('../mappers/RestMappers');
-const { UserRole } = require('../../../../../domain/constants/user.constants');
+const { UserRole } = require('../../../../domain/constants/user.constants');
 
 class AuthController {
   constructor({ loginUseCase, createUserUseCase }) {

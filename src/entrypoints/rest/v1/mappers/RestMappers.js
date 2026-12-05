@@ -4,19 +4,19 @@ const {
   CreateEdificioCommand,
   UpdateEdificioCommand,
   DeleteEdificioCommand,
-} = require('../../../../../application/dto/command/EdificioCommands');
+} = require('../../../../application/dto/command/EdificioCommands');
 const {
   CreateUserCommand,
   UpdateUserCommand,
   DeleteUserCommand,
   LoginCommand,
-} = require('../../../../../application/dto/command/UserCommands');
+} = require('../../../../application/dto/command/UserCommands');
 const {
   GetEdificioByIdQuery,
   ListEdificiosQuery,
   GetUserByIdQuery,
   ListUsersQuery,
-} = require('../../../../../application/dto/queries/ApplicationQueries');
+} = require('../../../../application/dto/queries/ApplicationQueries');
 const {
   CreateEdificioRestRequest,
   UpdateEdificioRestRequest,

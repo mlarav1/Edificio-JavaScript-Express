@@ -1,20 +1,20 @@
 'use strict';
 
-const { DomainException } = require('../../../../../domain/exceptions/DomainException');
+const { DomainException } = require('../../../../domain/exceptions/DomainException');
 const {
   EdificioAlreadyExistsException,
   EdificioNotFoundException,
-} = require('../../../../../domain/exceptions/EdificioExceptions');
+} = require('../../../../domain/exceptions/EdificioExceptions');
 const {
   UserAlreadyExistsException,
   UserNotFoundException,
   InvalidCredentialsException,
-} = require('../../../../../domain/exceptions/UserExceptions');
+} = require('../../../../domain/exceptions/UserExceptions');
 const {
   PersistenceException,
-} = require('../../../../../adapters/out/persistence/sql/mysql/exceptions/PersistenceException');
+} = require('../../../../adapters/out/persistence/sql/mysql/exceptions/PersistenceException');
 const { ApiErrorResponse } = require('../dto/response/RestResponses');
-const { logger } = require('../../../../../common/utils/logger.util');
+const { logger } = require('../../../../common/utils/logger.util');
 
 function notFoundMiddleware(req, res) {
   return res
