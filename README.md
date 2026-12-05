@@ -2,6 +2,14 @@
 
 Backend web desarrollado en **JavaScript (Node.js)** con el framework **Express**, estructurado mediante **Arquitectura Hexagonal (Puertos y Adaptadores)**, **Domain-Driven Design (DDD)** y **CQRS**, con autenticacion **JSON Web Token (JWT)**, control de permisos por rol (**RBAC**), documentacion interactiva **Swagger / OpenAPI 3.0** y persistencia en **MySQL (Aiven)**.
 
+## Enlaces en Produccion (Render + Aiven MySQL)
+
+- **URL Base del Backend:** https://edificio-javascript-express.onrender.com
+- **Health Check:** https://edificio-javascript-express.onrender.com/health
+- **Documentacion Swagger UI:** https://edificio-javascript-express.onrender.com/api-docs
+- **Especificacion OpenAPI JSON:** https://edificio-javascript-express.onrender.com/api/v1/docs.json
+- **Coleccion Postman:** [`postman/Edificios-Express.postman_collection.json`](./postman/Edificios-Express.postman_collection.json)
+
 ## Entidad Asignada: `Edificio`
 
 Conserva la totalidad de atributos y reglas del dominio:
